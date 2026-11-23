@@ -1,0 +1,3 @@
+# Words the spell check and acronym check should never flag (one per line, any case).
+# Add real domain terms, names and acronyms of your clients and topics here.
+# Lines starting with # are ignored.

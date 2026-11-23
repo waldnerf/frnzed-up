@@ -1,0 +1,6 @@
+﻿# Client slides used as ppt-review style references: local only, never commit.
+/skills/ppt-review/examples/
+
+# Python
+__pycache__/
+*.pyc

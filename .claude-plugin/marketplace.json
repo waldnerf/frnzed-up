@@ -1,0 +1,17 @@
+{
+  "name": "frnzed-up",
+  "owner": {
+    "name": "Franz"
+  },
+  "plugins": [
+    {
+      "name": "frnzed-up",
+      "source": "./",
+      "description": "Franz's personal skills: problem-solve (MBB-style consulting problem solving), voice (writing voice), and ppt-review (partner-style PowerPoint layout review).",
+      "version": "0.1.0"
+    }
+  ],
+  "metadata": {
+    "description": "Franz's personal Claude Code skills: consulting problem solving, writing voice, and PowerPoint layout review."
+  }
+}

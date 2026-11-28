@@ -23,7 +23,7 @@ try:
     import win32com.client as win32
     from pywintypes import com_error
 except ImportError:  # pragma: no cover
-    sys.exit("pywin32 is required (conda python: C:\\Users\\franc\\anaconda3\\python.exe)")
+    sys.exit("pywin32 is required: run this script with a Python 3 that has it installed (pip install pywin32)")
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")

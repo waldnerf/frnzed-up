@@ -15,18 +15,25 @@ Skills run as `/frnzed-up:<skill>`, for example `/frnzed-up:ppt-review light`.
 ## Requirements
 
 - Claude Code.
-- `ppt-review` only: Windows, desktop PowerPoint, Python with `pywin32`. The skill expects `C:\Users\franc\anaconda3\python.exe`. Change the path in `skills/ppt-review/SKILL.md` if yours differs.
+- `ppt-review` only: Windows, desktop PowerPoint, and a Python 3 with `pywin32` (`pip install pywin32`). If the bare `python` on your PATH is not the one with `pywin32`, call the script with that interpreter's full path.
 - `problem-solve` and `voice` need nothing else.
 
 ## Install
 
-Load the folder directly from disk:
+From GitHub, as a marketplace (the repository root is both the marketplace and the plugin):
 
-```bash
-claude --plugin-dir C:\Users\franc\Claude\Projects\frnzed-up
+```
+/plugin marketplace add waldnerf/frnzed-up
+/plugin install frnzed-up@frnzed-up
 ```
 
-Then check that the skills appear under the `frnzed-up` namespace. There is no `marketplace.json` yet, so installing from GitHub with `/plugin marketplace add` does not work until one is added.
+From a local clone, loading the folder directly for one session:
+
+```bash
+claude --plugin-dir path/to/frnzed-up
+```
+
+Then check that the three skills appear under the `frnzed-up` namespace.
 
 ## Using each skill
 
@@ -75,18 +82,20 @@ Files:
 
 ```
 frnzed-up/
-├── .claude-plugin/plugin.json      plugin manifest (name, description, version 0.1.0)
-├── .gitignore                      keeps the local-only reference slides out of git
+├── .claude-plugin/
+│   ├── plugin.json                 plugin manifest (name, description, version 0.1.0)
+│   └── marketplace.json            marketplace catalogue, so the repo installs from GitHub
+├── .gitignore
 └── skills/
     ├── problem-solve/              SKILL.md, references/ (113 files), _docs/
     ├── voice/                      SKILL.md
     └── ppt-review/                 SKILL.md, rules.md, beautify.md, style-reference.md,
-                                    scripts/, examples/ (local only, see below)
+                                    scripts/, examples/ (15 reference slides)
 ```
 
-## Local-only files
+## Reference slides
 
-`skills/ppt-review/examples/` holds 15 slides (`ref-01.png` to `ref-15.png`) that Franz rated as good layouts. They are client material, so the folder is in `.gitignore` and is never committed or shared. A fresh clone has no such folder. In that case `ppt-review` still runs, but `beautify` has no reference images to calibrate against. To restore it, add your own images with the same names and update the mapping in `style-reference.md`.
+`skills/ppt-review/examples/` holds 15 slides (`ref-01.png` to `ref-15.png`) that Franz rated as good layouts. `beautify` calibrates its layout suggestions against them, using the mapping in `style-reference.md`. They are shipped with the plugin. To swap in your own, replace the images with the same names and update the mapping.
 
 ## Use from other projects
 
@@ -100,9 +109,8 @@ The `signal2insight` research pipeline uses the voice skill through a distilled 
 
 ## Known gaps
 
-- The plugin has not been load-tested from this location since the move. After the first launch with `--plugin-dir`, confirm the three skills are listed.
+- The plugin has not been load-tested from this location since the move, and the marketplace install has not been tried from GitHub yet. After the first install, confirm the three skills are listed.
 - `skills/problem-solve/_docs/README.md` says 111 reference files. The folder has 113.
-- No `marketplace.json`, so no one-line install from GitHub.
 
 ## History
 

@@ -5,7 +5,7 @@ description: Review a PowerPoint deck like an MBB partner for layout, exhibits a
 
 # ppt-review
 
-Reviews the deck open in PowerPoint, drives it through COM (`scripts/ppt_com.py`; Windows, PowerPoint and pywin32 required; use `C:\Users\franc\anaconda3\python.exe`). Scope is **layout, exhibits, page anatomy**. It never judges the storyline and never rewrites content: wording findings (parallel wording, bold) are suggestions on a sticky only.
+Reviews the deck open in PowerPoint, drives it through COM (`scripts/ppt_com.py`; Windows, PowerPoint and pywin32 required; run it with a Python 3 that has pywin32 installed (`pip install pywin32`), using that interpreter's full path if the bare `python` on your PATH is a different one). Scope is **layout, exhibits, page anatomy**. It never judges the storyline and never rewrites content: wording findings (parallel wording, bold) are suggestions on a sticky only.
 
 ## Invocation
 
@@ -62,4 +62,4 @@ Snap tolerance 6pt (`--tol`). Minimum body text 12pt, footnote 9pt, status tag 1
 
 ## Style reference
 
-`examples/ref-01..15.png` are the user's own liked slides; they are client material, so never commit or share them. `style-reference.md` maps each liked pattern to its image. Use them to calibrate judgment calls (density, legend placement, callout look); the written rules win on any conflict.
+`examples/ref-01..15.png` are the user's own liked slides; they ship with the plugin. `style-reference.md` maps each liked pattern to its image. Use them to calibrate judgment calls (density, legend placement, callout look); the written rules win on any conflict.
